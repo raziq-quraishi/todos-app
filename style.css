@@ -1,0 +1,383 @@
+:root{
+    --bg-desktop-img:url('/images/bg-desktop-light.jpg');
+    --bg-mobil-img:url('/images/bg-mobile-light.jpg');
+
+    --primary-blue: hsl(220, 98%, 61%);
+    --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+    --light-gray-50: hsl(0, 0%, 98%);
+    --light-purple-300: hsl(234, 39%, 85%);
+    --light-gray-300: hsl(233, 11%, 84%);
+    --gray-600: hsl(236, 9%, 61%);
+    --light-navy-850: hsl(235, 19%, 35%);
+  --divider: rgba(0,0,0,0.08);
+  --circle-border-color: rgba(0,0,0,0.2);
+ 
+  --shadow: 4px 8px 12px rgba(0, 0, 0, .1);
+
+
+    --navy-950 :hsl(235, 21%, 11%);
+    --navy-900: hsl(235, 24%, 19%);
+    --purple-300: hsl(234, 39%, 85%);
+    --purple-100-hover: hsl(236, 33%, 92%);
+    --purple-600: hsl(235, 16%, 43%);
+    --purple-700: hsl(233, 14%, 35%);
+    --purple-800: hsl(237, 14%, 26%);
+    --gray-600: hsl(236, 9%, 61%);
+
+
+}
+
+html[data-theme='dark']{
+     --bg-desktop-img: url('./images/bg-desktop-dark.jpg');
+  --bg-mobile-img:  url('./images/bg-mobile-dark.jpg');
+    --primary-blue: hsl(220, 98%, 61%);
+    --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+    --light-gray-50: var(--navy-900);
+    --light-purple-300: var(--purple-300);
+    --light-gray-300: var(--purple-600);
+    --gray-600: var(--purple-700);
+    --light-navy-850: var(--purple-800);
+    background-color: var(--navy-950);
+    color: var(--light-gray-50);
+      --divider: rgba(255,255,255,0.06);
+  --circle-border-color: rgba(255,255,255,0.12);
+  --shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+*,*::before,*::after{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    /* font-family: sans-serif; */
+    font-family: 'Josefin Sans' !important;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(0, 0%, 98%);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    
+}
+.bg-img{
+     background-image: var(--bg-desktop-img);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 270px;
+    width: 100%;
+}
+
+.container{
+    position: absolute;
+    top: 100px;
+    width: 580px;
+    
+}
+.header{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.header h1{
+    text-transform: uppercase;
+    color: var(--light-gray-50);
+    letter-spacing: 6px;
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Josefin Sans' !important;
+}
+
+/* .header button{
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+} */
+
+.header  img{
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+
+.todo-input{
+    margin-top: 30px;
+    background-color: var(--light-gray-50);
+    padding: 5px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    font-family: 'Josefin Sans' !important;
+}
+
+.todo-input::before{
+     content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--circle-border-color);
+  border-radius: 50%;     /* Makes it a circle */
+  margin-right: 8px;      
+  vertical-align: middle;
+}
+
+.todo-input input{
+    padding: 10px;
+    width: 90%;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    font-family: 'Josefin Sans' !important;
+    background-color: transparent;
+}
+
+.todo-input input::placeholder{
+    color: var(--gray-600);
+    font-weight: 300;
+    font-size: 14px;
+}
+
+.todos-content{
+    background-color: var(--light-gray-50);
+    box-shadow: var(--shadow);
+    /* padding: 5px 15px; */
+    border-radius: 5px;
+
+}
+.empty-todo{
+    padding: 30px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gray-600);
+}
+
+.todos-content ul{
+    list-style-type: none;
+}
+
+.todos-content ul li{
+    display: grid;
+    grid-template-columns: 20px 1fr 20px;
+    gap: 15px;
+    padding: 15px  ;
+    border-bottom: 1px solid var(--circle-border-color);
+    align-items: center !important;
+    position: relative;
+   
+      
+    
+}
+
+.remove-btn{
+  background-color: transparent;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: none;
+  color: var(--light-gray-50);
+  border: none;
+  cursor: pointer;
+}
+ul li:hover .remove-btn{
+    display: block;
+}
+
+.custom-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox .checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--circle-border-color);
+  border-radius: 50%;
+  box-sizing: border-box;
+  /* background-color: white; */
+  transition: all 0.3s ease;
+
+}
+
+/* Hover effect */
+.custom-checkbox .checkmark:hover {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--light-gray-50), var(--light-gray-50)), var(--check-bg);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  cursor: pointer;
+}
+
+/* ✅ When checked: gradient + SVG icon */
+.custom-checkbox input[type="checkbox"]:checked + .checkmark {
+  background-image:
+    var(--check-bg);
+  border: none;
+}
+
+
+.todos-content ul li .todo-text{
+    cursor: pointer;
+}
+
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    font-family: inherit;
+}
+
+.footer button{
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Josefin Sans' !important;
+
+}
+.footer button:hover{
+    color: var(--light-navy-850);
+}
+.remain-items{
+    font-size: 12px;
+    color: #a9a6a6;
+}
+.desktop-filter{
+    display: flex;
+    gap: 15px;
+}
+.desktop-filter button{
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--gray-600);
+    
+}
+.desktop-filter button.active{
+    color: var(--primary-blue);
+}
+.clear-complete button{
+    color: var(--gray-600);
+}
+
+main footer{
+    margin-top: 50px;
+    text-align: center;
+}
+main footer p{
+    color: var(--gray-600);
+    font-size: 12px;
+}
+.mobile-filter{
+    display: none;
+}
+
+.todo-text.completed{
+    color: hsl(233, 11%, 84%) !important;
+    text-decoration: line-through;
+}
+
+@media  (width<=375px) {
+    
+    .container{
+        width: 90%;
+        top: 40px;
+    }
+    .bg-img{
+     background-image: var(--bg-mobile-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 192px;
+    width: 100%;
+}
+
+.header{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.header h1{
+    font-size: 22px;
+}
+
+
+
+.header button img{
+    width: 16px;
+    height: 16px;
+}
+
+
+.todo-input{
+    margin-top: 25px;
+}
+
+.todo-input::before{
+
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;      
+}
+
+.todo-input input{
+    padding: 8px;
+    font-size: 14px;
+}
+.custom-checkbox .checkmark {
+  width: 16px;
+  height: 16px;
+
+}
+
+.todos-content ul li{
+    gap: 8px;
+      
+    
+}
+.todos-content ul li .todo-text{
+    font-size: 12px;
+}
+
+.remove-btn{
+  top: 18px;
+  right: 15px;
+}
+.remove-btn img{
+    width: 15px;
+    height: 15px;
+}
+.desktop-filter{
+    display: none;
+}
+
+.mobile-filter{
+    margin-top: 15px;
+    background-color: #fff;
+    padding:  12px;
+    border-radius: 5px;
+    /* margin-bottom: 20px; */
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.mobile-filter button{
+    background-color: transparent;
+    border: none;
+     color: hsl(236, 9%, 61%);
+     cursor: pointer;
+
+}
+.mobile-filter button.active{
+    color: var(--primary-blue);
+}
+}

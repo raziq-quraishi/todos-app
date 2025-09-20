@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  
+  <title>Frontend Mentor | Todo app</title>
+
+</head>
+<body>
+
+
+  <div class="bg-img"></div>
+  <main class="container">
+<!--  -->
+    <header class="header">
+      <h1>Todo</h1>
+ <img id="switch-mode" src="./images/icon-moon.svg" role="button" tabindex="0" />
+    </header>
+    <section class="todo-input">
+      <input type="text" placeholder="Create a new todo..." id="todo-value">
+    </section>
+
+    <section class="todos-content">
+      
+      <ul id="todos-container"  >
+       
+    
+     
+      </ul>
+      <div class="footer">
+        <div class="remain-items"><span id="remain">0</span> items left</div>
+        <div class="desktop-filter">
+          <button class="active all-btn">All</button><button class="active-btn">Active</button><button class="completed-btn">Completed</button>
+        </div>
+        <div class="clear-complete">
+          <button class="clear-btn">Clear Completed</button>
+        </div>
+      </div>
+    </section>
+    
+    <div class="mobile-filter">
+      <button class="active">All</button><button>Active</button><button>Completed</button>
+    </div>
+    <footer>
+      
+      <p>Drag and drop to reorder list</p>
+    </footer>
+  </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
