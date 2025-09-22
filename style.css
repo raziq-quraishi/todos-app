@@ -1,45 +1,41 @@
-:root{
-    --bg-desktop-img:url('/images/bg-desktop-light.jpg');
-    --bg-mobil-img:url('/images/bg-mobile-light.jpg');
-
-    --primary-blue: hsl(220, 98%, 61%);
-    --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
-    --light-gray-50: hsl(0, 0%, 98%);
-    --light-purple-300: hsl(234, 39%, 85%);
-    --light-gray-300: hsl(233, 11%, 84%);
-    --gray-600: hsl(236, 9%, 61%);
-    --light-navy-850: hsl(235, 19%, 35%);
+:root {
+  --bg-desktop-img:url('/images/bg-desktop-light.jpg');
+  --bg-mobile-img:url('/images/bg-mobile-light.jpg');
+  --primary-blue: hsl(220, 98%, 61%);
+  --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+  --light-gray-50: hsl(0, 0%, 98%);
+  --text-color:var(--navy-900);
+  --light-purple-300: hsl(234, 39%, 85%);
+  --light-gray-300: hsl(233, 11%, 84%);
+  --gray-600: hsl(236, 9%, 61%);
+  --light-navy-850: hsl(235, 19%, 35%);
   --divider: rgba(0,0,0,0.08);
   --circle-border-color: rgba(0,0,0,0.2);
- 
   --shadow: 4px 8px 12px rgba(0, 0, 0, .1);
 
-
-    --navy-950 :hsl(235, 21%, 11%);
-    --navy-900: hsl(235, 24%, 19%);
-    --purple-300: hsl(234, 39%, 85%);
-    --purple-100-hover: hsl(236, 33%, 92%);
-    --purple-600: hsl(235, 16%, 43%);
-    --purple-700: hsl(233, 14%, 35%);
-    --purple-800: hsl(237, 14%, 26%);
-    --gray-600: hsl(236, 9%, 61%);
-
-
+  --navy-950: hsl(235, 21%, 11%);
+  --navy-900: hsl(235, 24%, 19%);
+  --purple-300: hsl(234, 39%, 85%);
+  --purple-100-hover: hsl(236, 33%, 92%);
+  --purple-600: hsl(235, 16%, 43%);
+  --purple-700: hsl(233, 14%, 35%);
+  --purple-800: hsl(237, 14%, 26%);
 }
 
-html[data-theme='dark']{
-     --bg-desktop-img: url('./images/bg-desktop-dark.jpg');
-  --bg-mobile-img:  url('./images/bg-mobile-dark.jpg');
-    --primary-blue: hsl(220, 98%, 61%);
-    --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
-    --light-gray-50: var(--navy-900);
-    --light-purple-300: var(--purple-300);
-    --light-gray-300: var(--purple-600);
-    --gray-600: var(--purple-700);
-    --light-navy-850: var(--purple-800);
-    background-color: var(--navy-950);
-    color: var(--light-gray-50);
-      --divider: rgba(255,255,255,0.06);
+html[data-theme='dark'] {
+  --bg-desktop-img: url('./images/bg-desktop-dark.jpg');
+  --bg-mobile-img: url('./images/bg-mobile-dark.jpg');
+  --primary-blue: hsl(220, 98%, 61%);
+  --check-bg: linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+  --light-gray-50: var(--navy-900);
+  --light-purple-300: var(--purple-300);
+  --light-gray-300: var(--purple-600);
+  --text-color: hsl(0, 0%, 98%);;
+  --gray-600: var(--purple-700);
+  --light-navy-850: var(--light-gray-300);
+  background-color: var(--navy-950);
+  color: var(--light-gray-50);
+  --divider: rgba(255,255,255,0.06);
   --circle-border-color: rgba(255,255,255,0.12);
   --shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
 }
@@ -59,7 +55,7 @@ body{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: hsl(0, 0%, 98%);
+    background-color:var(--bg-light-gray-50);
     transition: background-color 0.3s ease, color 0.3s ease;
     
 }
@@ -86,7 +82,7 @@ body{
 }
 .header h1{
     text-transform: uppercase;
-    color: var(--light-gray-50);
+    color: #fff;
     letter-spacing: 6px;
     font-size: 24px;
     font-weight: 600;
@@ -135,6 +131,7 @@ body{
     outline: none;
     font-family: 'Josefin Sans' !important;
     background-color: transparent;
+    color:var(--text-color) !important;
 }
 
 .todo-input input::placeholder{
@@ -224,6 +221,7 @@ ul li:hover .remove-btn{
 
 .todos-content ul li .todo-text{
     cursor: pointer;
+    color: var(--text-color);
 }
 
 .footer{
@@ -278,7 +276,7 @@ main footer p{
 }
 
 .todo-text.completed{
-    color: hsl(233, 11%, 84%) !important;
+    color: var(--light-gray-300) !important;
     text-decoration: line-through;
 }
 
